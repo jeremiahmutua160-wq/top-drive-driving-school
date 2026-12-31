@@ -1125,6 +1125,7 @@
                     <th class="px-4 py-3">Specialty</th>
                     <th class="px-4 py-3">Branch</th>
                     <th class="px-4 py-3">Phone</th>
+                    <th class="px-4 py-3">Actions</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
@@ -1135,6 +1136,7 @@
                       <td class="px-4 py-3.5 text-slate-600">${escapeHtml(i.specialty)}</td>
                       <td class="px-4 py-3.5 text-slate-600">${escapeHtml(i.branch)}</td>
                       <td class="px-4 py-3.5 text-slate-600">${escapeHtml(i.phone)}</td>
+                      <td class="px-4 py-3.5"><button onclick="editInstructor('${i.id}')" class="text-blue-600 font-bold mr-3">Edit</button><button onclick="deleteInstructor('${i.id}')" class="text-red-600 font-bold">Delete</button></td>
                     </tr>
                   `).join('')}
                 </tbody>
