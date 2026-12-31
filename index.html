@@ -1279,6 +1279,14 @@
               </div>
             </div>
             <div>
+<div><label class="block text-xs font-semibold text-slate-600 mb-1">Email</label>
+<input id="nl-email" type="email" placeholder="learner@email.com" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-600 mb-1">Photo</label>
+<input id="nl-photo" type="file" accept="image/*" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+</div>
+            <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">Branch</label>
               <select id="nl-branch" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
                 ${state.school.branches.map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join('')}
@@ -1291,13 +1299,19 @@
           </form>
         `);
         document.getElementById('cancel-modal-btn').addEventListener('click', closeModal);
-        document.getElementById('form-new-learner').addEventListener('submit', function (e) {
+        document.getElementById('form-new-learner').addEventListener('submit', async function (e) {
           e.preventDefault();
+          const email = document.getElementById('nl-email').value.trim();
+const photoFile = document.getElementById('nl-photo').files[0];
+let photo = '';
+if (photoFile) { photo = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(photoFile); }); }
           const newId = state.learners.length ? Math.max(...state.learners.map(l => l.id)) + 1 : 1;
           state.learners.unshift({
             id: newId,
             name: document.getElementById('nl-name').value.trim(),
             idNumber: document.getElementById('nl-id').value.trim(),
+            email: email,
+photo: photo,
             phone: document.getElementById('nl-phone').value.trim(),
             branch: document.getElementById('nl-branch').value,
             status: 'Active',
