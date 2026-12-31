@@ -1551,6 +1551,9 @@ photo: photo,
           if (action === 'go-login') showView('login');
           else if (action === 'go-public' || action === 'logout') showView('public');
           else if (action === 'refresh-dash') { renderAppPage(); showToast('Dashboard refreshed.'); }
+            else if (action === 'add-instructor') { const name = prompt('Instructor name'); if (!name) return; const phone = prompt('Phone number','07') || ''; const cat = prompt('Category','B (Light)') || 'B (Light)'; state.instructors.push({id: Date.now(), name: name, phone: phone, category: cat, status: 'Available'}); saveState(); renderAppPage(); }
+else if (action === 'edit-instructor') { const i = state.instructors.find(x => x.id == actionEl.getAttribute('data-instructor-id')); if (!i) return; i.name = prompt('Instructor name', i.name) || i.name; i.phone = prompt('Phone number', i.phone) || i.phone; i.category = prompt('Category', i.category) || i.category; i.status = prompt('Status: Available / On Leave', i.status) || i.status; saveState(); renderAppPage(); }
+else if (action === 'delete-instructor') { if (!confirm('Delete this instructor?')) return; state.instructors = state.instructors.filter(x => x.id != actionEl.getAttribute('data-instructor-id')); saveState(); renderAppPage(); }
           else if (action === 'modal-new-learner') openNewLearnerModal();
           else if (action === 'modal-new-enrollment') openNewEnrollmentModal(lId);
           else if (action === 'modal-payment') openPaymentModal(lId, enId);
