@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOP DRIVE DRIVING SCHOOL — Management System</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            navy: '#0F172A',
+            'navy-light': '#1E293B',
+            gold: '#D4AF37',
+            'gold-light': '#E5C76B',
+            surface: '#F1F5F9',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #F1F5F9;
+      color: #0F172A;
+    }
+    .hero-bg {
+      background:
+        linear-gradient(135deg, rgba(15, 23, 42, 0.96) 0%, rgba(30, 41, 59, 0.90) 55%, rgba(15, 23, 42, 0.95) 100%),
+        radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.22), transparent 45%),
+        radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.12), transparent 45%);
+    }
+    .road-stripe {
+      background-image: repeating-linear-gradient(
+        to right,
+        #D4AF37 0px,
+        #D4AF37 24px,
+        transparent 24px,
+        transparent 44px
+      );
+    }
+    .fade-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    @media print {
+      body * { visibility: hidden; }
+      #receipt-printable, #receipt-printable * { visibility: visible; }
+      #receipt-printable {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        max-width: 520px;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        background: #fff;
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased overflow-x-hidden">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[120] flex flex-col gap-2 max-w-xs w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Modal Container -->
+  <div id="modal-container" class="hidden"></div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: PUBLIC WEBSITE                                                -->
+  <!-- ===================================================================== -->
+  <div id="view-public" class="min-h-screen bg-white flex flex-col">
+    <!-- Public Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div id="logo-public-nav" class="shrink-0"></div>
+          <div class="min-w-0">
+            <div data-bind="schoolName" class="text-xs sm:text-base font-extrabold tracking-tight text-navy leading-tight truncate">TOP DRIVE DRIVING SCHOOL</div>
+            <div class="text-[10px] sm:text-[11px] text-slate-500 truncate">Driving School &amp; Computer College</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="#public-courses" class="hidden md:inline-block text-sm font-medium text-slate-600 hover:text-navy px-3 py-2">Courses</a>
+          <a href="#public-fleet" class="hidden md:inline-block text-sm font-medium text-slate-600 hover:text-navy px-3 py-2">Fleet</a>
+          <button type="button" data-action="go-login" class="bg-navy hover:bg-navy-light text-white text-xs sm:text-sm font-semibold px-3.5 sm:px-4 py-2 rounded-lg transition shadow-sm whitespace-nowrap border border-gold/50 cursor-pointer">
+            Staff Login
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero-bg text-white relative">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
+        <div class="flex flex-wrap gap-2 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-gold/40 text-xs font-medium">
+            <span class="text-gold">&#10003;</span> NTSA accredited
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-medium">
+            <span class="text-gold">&#10003;</span> Manual &amp; automatic
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-medium">
+            <span class="text-gold">&#10003;</span> Computer college
+          </span>
+        </div>
+
+        <div class="max-w-2xl">
+          <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+            Your road to <span class="text-gold italic">competent</span> driving
+          </h1>
+          <p data-bind="schoolMotto" class="mt-2.5 text-xs sm:text-sm font-bold tracking-[0.18em] text-gold uppercase">
+            CONFIDENT DRIVERS, SAFER ROADS
+          </p>
+          <p class="mt-4 text-base sm:text-lg text-slate-200 leading-relaxed">
+            NTSA-accredited instructors, dual-control training vehicles, and a structured syllabus — serving learners across Ruaka, Kikuyu, Gachie, and Wangige.
+          </p>
+
+          <div class="mt-7 flex flex-col sm:flex-row gap-3">
+            <button type="button" data-action="go-login" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gold hover:bg-gold-light text-navy font-bold text-sm shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+              Staff Portal Login <span>&rarr;</span>
+            </button>
+            <a href="#public-fleet" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold text-sm text-center transition">
+              See our fleet
+            </a>
+          </div>
+
+          <div class="mt-8 inline-flex items-center bg-white text-navy rounded-xl shadow-xl overflow-hidden">
+            <div class="w-2 self-stretch flex flex-col">
+              <div class="flex-1 bg-navy"></div>
+              <div class="flex-1 bg-gold"></div>
+              <div class="flex-1 bg-emerald-600"></div>
+            </div>
+            <div class="px-4 py-3">
+              <div class="text-[10px] font-bold tracking-widest text-slate-500 uppercase">CALL / WHATSAPP</div>
+              <div data-bind="schoolPhone" class="text-lg font-extrabold tracking-tight">0708654663</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="h-1.5 bg-navy w-full"><div class="h-full w-full road-stripe"></div></div>
+    </section>
+
+    <!-- Key Stats -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-10 w-full">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+          <div class="text-2xl sm:text-3xl font-extrabold text-navy">10</div>
+          <div class="text-xs sm:text-sm text-slate-500 mt-1">Licensed course packages</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+          <div class="text-2xl sm:text-3xl font-extrabold text-navy">NTSA</div>
+          <div class="text-xs sm:text-sm text-slate-500 mt-1">Accredited instructors</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+          <div class="text-2xl sm:text-3xl font-extrabold text-navy">3+</div>
+          <div class="text-xs sm:text-sm text-slate-500 mt-1">Dual-control training vehicles</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+          <div class="text-2xl sm:text-3xl font-extrabold text-navy">4</div>
+          <div class="text-xs sm:text-sm text-slate-500 mt-1">Branches: Ruaka, Kikuyu, Gachie, Wangige</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Public Courses -->
+    <section id="public-courses" class="bg-surface py-12 border-t border-slate-200/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex items-end justify-between gap-4 mb-6">
+          <div>
+            <h2 class="text-2xl font-extrabold text-navy">Courses &amp; Fee Structure</h2>
+            <p class="text-sm text-slate-500 mt-1">Clear, up-to-date fees across all classes.</p>
+          </div>
+          <button type="button" data-action="go-login" class="hidden sm:inline-block text-sm font-semibold text-navy hover:underline cursor-pointer">
+            Open Staff Portal &rarr;
+          </button>
+        </div>
+        <div id="public-courses-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- Public Fleet -->
+    <section id="public-fleet" class="bg-white py-12 border-t border-slate-200/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="mb-6">
+          <h2 class="text-2xl font-extrabold text-navy">Our Training Fleet</h2>
+          <p class="text-sm text-slate-500 mt-1">Driver Under Instructions &bull; Keep Distance &bull; Call/WhatsApp <span data-bind="schoolPhone">0708654663</span></p>
+        </div>
+        <div id="public-fleet-grid" class="grid sm:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- Public Footer -->
+    <footer class="bg-navy text-slate-300 py-8 mt-auto border-t border-gold/30">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+        <div>&copy; 2026 <span data-bind="schoolName">TOP DRIVE DRIVING SCHOOL</span> &bull; <span data-bind="schoolMotto">CONFIDENT DRIVERS, SAFER ROADS</span></div>
+        <button type="button" data-action="go-login" class="text-gold font-semibold hover:underline cursor-pointer">Staff Sign In &rarr;</button>
+      </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a id="whatsapp-link" href="https://wa.me/254708654663" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="fixed bottom-5 right-5 z-20 h-14 w-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-xl flex items-center justify-center transition transform hover:scale-105">
+      <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.07c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.81 2 .88 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
+    </a>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: STAFF LOGIN                                                   -->
+  <!-- ===================================================================== -->
+  <div id="view-login" class="hidden min-h-screen bg-surface flex flex-col justify-center items-center px-5 py-10">
+    <div class="w-full max-w-md fade-in">
+      <div class="flex items-center gap-3 mb-7 justify-center sm:justify-start">
+        <div id="logo-login" class="shrink-0"></div>
+        <div>
+          <div data-bind="schoolName" class="text-lg font-extrabold tracking-tight text-navy leading-tight">TOP DRIVE DRIVING SCHOOL</div>
+          <div class="text-xs text-slate-600">Driving School &amp; Computer College</div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+        <h2 class="text-2xl font-bold text-navy">Sign in</h2>
+        <p class="text-sm text-slate-500 mt-1 mb-6">Welcome back. Sign in with your staff account.</p>
+
+        <form id="login-form" class="space-y-4">
+          <div>
+            <label for="login-username" class="block text-sm font-medium text-slate-800 mb-1.5">Username</label>
+            <input id="login-username" name="username" type="text" value="jmutua" required class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-navy focus:outline-none focus:ring-2 focus:ring-gold/30" />
+          </div>
+          <div>
+            <label for="login-password" class="block text-sm font-medium text-slate-800 mb-1.5">Password</label>
+            <input id="login-password" name="password" type="password" value="demo1234" required class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-navy focus:outline-none focus:ring-2 focus:ring-gold/30" />
+            <div class="mt-2 flex justify-end">
+              <button type="button" id="forgot-password-btn" class="text-xs font-medium text-navy hover:underline cursor-pointer">
+                Forgot password?
+              </button>
+            </div>
+          </div>
+          <button type="submit" class="w-full rounded-lg bg-navy hover:bg-navy-light py-3 text-sm font-semibold text-white shadow-sm transition border border-gold/40 cursor-pointer">
+            Sign in
+          </button>
+        </form>
+
+        <button type="button" id="demo-signin-btn" class="mt-3 w-full rounded-lg bg-gold/20 hover:bg-gold/30 text-navy border border-gold/50 py-2.5 text-xs font-bold transition cursor-pointer">
+          Demo Sign In (J Mutua &bull; Staff)
+        </button>
+      </div>
+
+      <div class="mt-6 text-center">
+        <button type="button" data-action="go-public" class="text-xs font-medium text-slate-600 hover:text-navy cursor-pointer">
+          &larr; Back to website
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 3: STAFF PORTAL APP SHELL                                        -->
+  <!-- ===================================================================== -->
+  <div id="view-app" class="hidden min-h-screen flex bg-surface">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="hidden fixed inset-0 bg-slate-900/50 z-40 lg:hidden"></div>
+
+    <!-- Dark Navy Collapsible Sidebar -->
+    <aside id="app-sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-64 bg-navy text-white flex flex-col -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div class="p-4 flex items-center justify-between gap-2 border-b border-white/10">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div id="logo-sidebar" class="shrink-0"></div>
+          <div class="min-w-0">
+            <div data-bind="schoolName" class="text-xs font-extrabold tracking-tight truncate">TOP DRIVE DRIVING SCHOOL</div>
+            <div class="text-[11px] text-gold leading-tight truncate">Staff Portal</div>
+          </div>
+        </div>
+        <button type="button" id="sidebar-close-btn" class="lg:hidden p-1.5 text-slate-300 hover:text-white cursor-pointer" aria-label="Close menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="h-1 w-full road-stripe bg-navy-light"></div>
+
+      <nav id="sidebar-nav" class="flex-1 overflow-y-auto px-3 py-4 space-y-1"></nav>
+
+      <div class="p-3 border-t border-white/10">
+        <div class="flex items-center justify-between gap-2 px-2 py-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="h-9 w-9 rounded-full bg-gold text-navy font-extrabold text-sm flex items-center justify-center shrink-0">J</div>
+            <div class="min-w-0">
+              <div class="text-sm font-semibold truncate">J Mutua</div>
+              <div class="text-[11px] text-slate-400 truncate">Staff &bull; RUAKA</div>
+            </div>
+          </div>
+          <button type="button" data-action="logout" title="Log out" class="p-2 text-slate-300 hover:text-white hover:bg-white/10 rounded-lg transition cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2h5a2 2 0 012 2v1"/></svg>
+          </button>
+        </div>
+        <button type="button" data-nav="settings" class="mt-1 w-full flex items-center gap-2 px-3 py-2 text-xs text-slate-300 hover:text-gold hover:bg-white/5 rounded-lg transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33h.09a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82v.09a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main App Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 bg-white border-b border-slate-200 px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button type="button" id="sidebar-open-btn" class="lg:hidden p-2 -ml-2 text-slate-700 hover:bg-slate-100 rounded-lg cursor-pointer" aria-label="Open menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div id="logo-topbar" class="shrink-0"></div>
+          <span data-bind="schoolName" class="text-xs sm:text-sm font-extrabold text-navy truncate">TOP DRIVE DRIVING SCHOOL</span>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
+            <span class="h-2 w-2 rounded-full bg-emerald-500"></span> RUAKA
+          </span>
+          <button type="button" data-action="go-public" class="text-xs font-semibold text-navy hover:text-gold transition cursor-pointer">Website</button>
+        </div>
+      </header>
+
+      <main id="app-content" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto fade-in"></main>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT                                                            -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'top_drive_driving_school_v2';
+
+      // Default application state
+      const DEFAULT_STATE = {
+        activePage: 'dashboard',
+        selectedLearnerId: 572,
+        searchLearners: '',
+        searchPayments: '',
+        school: {
+          name: 'TOP DRIVE DRIVING SCHOOL',
+          motto: 'CONFIDENT DRIVERS, SAFER ROADS',
+          phone: '0708654663',
+          branches: ['RUAKA', 'KIKUYU', 'GACHIE', 'WANGIGE'],
+        },
+        courses: [
+          { code: 'B1', name: 'Light Vehicle (Automatic)', fee: 12000, lessons: 18, duration: '4 Weeks' },
+          { code: 'B2', name: 'Light Vehicle (Manual)', fee: 12000, lessons: 18, duration: '4 Weeks' },
+          { code: 'B3', name: 'Professional / Conversion B3', fee: 8000, lessons: 8, duration: '2 Weeks' },
+          { code: 'B Combined', name: 'Automatic & Manual Combined', fee: 14500, lessons: 22, duration: '5–6 Weeks' },
+          { code: 'A2 Direct Exam', name: 'Motorbike A2 — Direct Exam', fee: 4000, lessons: 0, duration: 'Direct Exam' },
+          { code: 'A2 Full Course', name: 'Motorbike A2 — Full Course', fee: 8000, lessons: 9, duration: '2–3 Weeks' },
+          { code: 'D1', name: 'Light PSV / Van', fee: 9000, lessons: 12, duration: '3 Weeks' },
+          { code: 'B Special', name: 'B Special Course', fee: 22000, lessons: 20, duration: '6 Weeks' },
+          { code: 'Refresher (1 Week)', name: 'Refresher Course — 1 Week', fee: 4000, lessons: 5, duration: '5 Days' },
+          { code: 'Refresher (2 Weeks)', name: 'Refresher Course — 2 Weeks', fee: 8000, lessons: 10, duration: '10 Days' },
+        ],
+        learners: [
+          { id: 572, name: 'Samuel Kimani', idNumber: '34268910', phone: '0716343222', branch: 'KIKUYU', status: 'Active', registeredBy: 'B Wambui' },
+          { id: 573, name: 'Daniel Waikena John', idNumber: '37482545', phone: '0704447880', branch: 'RUAKA', status: 'Active', registeredBy: 'J Mutua' },
+          { id: 574, name: 'Brandon Ndirangu Munayi', idNumber: '39779697', phone: '0708580134', branch: 'RUAKA', status: 'Active', registeredBy: 'J Mutua' },
+          { id: 575, name: 'Titus Mulinge Petro', idNumber: '35980891', phone: '0718626524', branch: 'GACHIE', status: 'Active', registeredBy: 'M Kariuki' },
+          { id: 576, name: 'Reginah Onyango', idNumber: '31255338', phone: '0714500691', branch: 'WANGIGE', status: 'Active', registeredBy: 'A Otieno' },
+          { id: 577, name: 'Anjeline Atieno', idNumber: '40596574', phone: '0707166802', branch: 'RUAKA', status: 'Active', registeredBy: 'J Mutua' },
+        ],
+        enrollments: [
+          { id: 101, learnerId: 572, course: 'B1', enrolledDate: '10 Dec 2026', fee: 12000, paid: 12000, lessonsCompleted: 6, lessonsTotal: 18, examDate: '20 Jan 2027', examStatus: 'Scheduled', status: 'Active' },
+          { id: 102, learnerId: 573, course: 'B2', enrolledDate: '12 Dec 2026', fee: 12000, paid: 8000, lessonsCompleted: 4, lessonsTotal: 18, examDate: '25 Jan 2027', examStatus: 'Pending', status: 'Active' },
+          { id: 103, learnerId: 574, course: 'B Combined', enrolledDate: '08 Dec 2026', fee: 14500, paid: 14500, lessonsCompleted: 11, lessonsTotal: 22, examDate: '15 Jan 2027', examStatus: 'Scheduled', status: 'Active' },
+          { id: 104, learnerId: 575, course: 'A2 Full Course', enrolledDate: '05 Dec 2026', fee: 8000, paid: 4000, lessonsCompleted: 2, lessonsTotal: 9, examDate: 'TBD', examStatus: 'Pending', status: 'Active' },
+          { id: 105, learnerId: 576, course: 'Refresher (1 Week)', enrolledDate: '02 Dec 2026', fee: 4000, paid: 4000, lessonsCompleted: 5, lessonsTotal: 5, examDate: '28 Dec 2026', examStatus: 'Passed', status: 'Completed' },
+        ],
+        payments: [
+          { id: 1, date: '02 Dec 2026', txCode: 'UEVPB5WQVV', learnerId: 576, learnerName: 'Reginah Onyango', course: 'Refresher (1 Week)', amount: 4000, method: 'M-PESA' },
+          { id: 2, date: '05 Dec 2026', txCode: 'UF22T6B65Y', learnerId: 575, learnerName: 'Titus Mulinge Petro', course: 'A2 Full Course', amount: 4000, method: 'M-PESA' },
+          { id: 3, date: '08 Dec 2026', txCode: 'UF2QX6LS13', learnerId: 574, learnerName: 'Brandon Ndirangu Munayi', course: 'B Combined', amount: 14500, method: 'M-PESA' },
+          { id: 4, date: '10 Dec 2026', txCode: 'UF31F6MVT1', learnerId: 572, learnerName: 'Samuel Kimani', course: 'B1', amount: 12000, method: 'M-PESA' },
+          { id: 5, date: '12 Dec 2026', txCode: 'UEQCL5NQSH', learnerId: 573, learnerName: 'Daniel Waikena John', course: 'B2', amount: 8000, method: 'M-PESA' },
+        ],
+        lessons: [
+          { id: 1, date: '31 Dec 2026', time: '09:00 AM', learnerName: 'Samuel Kimani', course: 'B1', instructor: 'Peter Mwangi', vehicle: 'KDQ 441Z', status: 'Scheduled' },
+          { id: 2, date: '31 Dec 2026', time: '10:30 AM', learnerName: 'Daniel Waikena John', course: 'B2', instructor: 'Susan Njeri', vehicle: 'KCS 805M', status: 'Completed' },
+          { id: 3, date: '31 Dec 2026', time: '02:00 PM', learnerName: 'Brandon Ndirangu Munayi', course: 'B Combined', instructor: 'James Kamau', vehicle: 'Mazda Demio', status: 'Completed' },
+        ],
+        exams: [
+          { id: 1, learnerName: 'Samuel Kimani', course: 'B1', date: '20 Jan 2027', type: 'Theory & Practical', status: 'Scheduled' },
+          { id: 2, learnerName: 'Daniel Waikena John', course: 'B2', date: '25 Jan 2027', type: 'Practical', status: 'Pending' },
+          { id: 3, learnerName: 'Reginah Onyango', course: 'Refresher (1 Week)', date: '28 Dec 2026', type: 'NTSA Assessment', status: 'Passed' },
+        ],
+        instructors: [
+          { name: 'Peter Mwangi', license: 'NTSA-INST-4421', specialty: 'B1 / B2 / B Combined', branch: 'KIKUYU', phone: '0722111222' },
+          { name: 'Susan Njeri', license: 'NTSA-INST-5108', specialty: 'B1 / Refresher', branch: 'RUAKA', phone: '0722333444' },
+          { name: 'James Kamau', license: 'NTSA-INST-3890', specialty: 'B2 / D1', branch: 'RUAKA', phone: '0722555666' },
+          { name: 'David Ochieng', license: 'NTSA-INST-6012', specialty: 'A2 / B Special', branch: 'GACHIE', phone: '0722777888' },
+        ],
+        vehicles: [
+          { reg: 'KDQ 441Z', model: 'Toyota RAV4', detail: 'Champagne Gold, Dual-Control SUV', branch: 'KIKUYU', status: 'Available' },
+          { reg: 'KCS 805M', model: 'Nissan Note', detail: 'White, Hatchback', branch: 'RUAKA', status: 'In Lesson' },
+          { reg: 'DEMIO', model: 'Mazda Demio', detail: 'Silver Hatchback', branch: 'RUAKA', status: 'Available' },
+        ],
+        kpis: {
+          activeEnrollments: 305,
+          newEnrollments: 36,
+          revenue: 387050,
+          lessonsTaught: 387,
+        },
+      };
+
+      // Load/Save state with localStorage fallback
+      function loadState() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            return JSON.parse(saved);
+          }
+        } catch (err) {
+          console.warn('Could not read localStorage:', err);
+        }
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.warn('Could not save localStorage:', err);
+        }
+      }
+
+      let state = loadState();
+
+      // =====================================================================
+      // HELPER FUNCTIONS
+      // =====================================================================
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatKES(num) {
+        return 'KES ' + Number(num || 0).toLocaleString('en-KE');
+      }
+
+      function generateMpesaCode() {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789';
+        let code = 'U';
+        for (let i = 0; i < 9; i++) {
+          code += chars[Math.floor(Math.random() * chars.length)];
+        }
+        return code;
+      }
+
+      function showToast(message, type) {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+        const el = document.createElement('div');
+        const bg = type === 'info' ? 'bg-slate-800 border-gold/60' : 'bg-navy border-emerald-400/70';
+        el.className = 'pointer-events-auto ' + bg + ' text-white border text-xs font-medium px-4 py-3 rounded-xl shadow-lg fade-in';
+        el.textContent = message;
+        container.appendChild(el);
+        setTimeout(() => el.remove(), 3000);
+      }
+
+      function copyToClipboard(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('Receipt copied to clipboard.');
+        } catch (err) {
+          showToast('Unable to copy automatically.', 'info');
+        }
+      }
+
+      // Unique ID for SVG textPath so multiple logos on the same page never clash
+      function createLogoSVG(size, idSuffix) {
+        const pathId = 'ribbonCurve_' + idSuffix;
+        return `
+          <svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Top Drive Driving School Crest">
+            <g fill="#D4AF37">
+              <path d="M22 72c-5-2-8-6-9-11 4 1 8 4 9 11zm-4-11c-4-3-6-8-6-13 4 2 7 6 6 13zm1-12c-3-4-4-9-3-14 3 3 5 8 3 14zm4-11c-2-4-2-9 0-14 2 4 3 9 0 14zm6 43c-5-1-9-4-11-9 5 0 9 3 11 9zm8 7c-5 0-9-2-12-7 5-1 9 2 12 7z"/>
+              <path d="M98 72c5-2 8-6 9-11-4 1-8 4-9 11zm4-11c4-3 6-8 6-13-4 2-7 6-6 13zm-1-12c3-4 4-9 3-14-3 3-5 8-3 14zm-4-11c2-4 2-9 0-14-2 4-3 9 0 14zm-6 43c5-1 9-4 11-9-5 0-9 3-11 9zm-8 7c5 0 9-2 12-7-5-1 9 2-12 7z"/>
+            </g>
+            <path d="M60 12L94 24V56C94 79 78 96 60 103C42 96 26 79 26 56V24L60 12Z" fill="#0F172A" stroke="#D4AF37" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M60 18L88 28V55C88 74 75 88 60 95C45 88 32 74 32 55V28L60 18Z" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.2" opacity="0.95"/>
+            <circle cx="60" cy="54" r="19" stroke="#D4AF37" stroke-width="3.5" fill="#0F172A"/>
+            <circle cx="60" cy="54" r="15" stroke="#FFFFFF" stroke-width="1" opacity="0.45"/>
+            <path d="M44 54H76M60 54L49 69M60 54L71 69" stroke="#D4AF37" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="60" cy="54" r="5" fill="#D4AF37" stroke="#0F172A" stroke-width="1.5"/>
+            <circle cx="44" cy="34" r="1.8" fill="#D4AF37"/>
+            <circle cx="76" cy="34" r="1.8" fill="#D4AF37"/>
+            <path d="M12 88L20 82L18 96L12 88ZM108 88L100 82L102 96L108 88Z" fill="#B8942A" stroke="#0F172A" stroke-width="1"/>
+            <path d="M16 88C34 102 86 102 104 88L100 101C82 114 38 114 20 101L16 88Z" fill="#D4AF37" stroke="#0F172A" stroke-width="1.8" stroke-linejoin="round"/>
+            <defs>
+              <path id="${pathId}" d="M22 97C40 109 80 109 98 97"/>
+            </defs>
+            <text font-size="6.1" font-weight="800" fill="#0F172A" letter-spacing="0.35" font-family="Inter, system-ui, sans-serif">
+              <textPath href="#${pathId}" startOffset="50%" text-anchor="middle">TOP DRIVE DRIVING SCHOOL</textPath>
+            </text>
+          </svg>
+        `;
+      }
+
+      // Inject logos into all 4 brand slots
+      function mountLogos() {
+        const nav = document.getElementById('logo-public-nav');
+        const login = document.getElementById('logo-login');
+        const sidebar = document.getElementById('logo-sidebar');
+        const topbar = document.getElementById('logo-topbar');
+        if (nav) nav.innerHTML = createLogoSVG(38, 'nav');
+        if (login) login.innerHTML = createLogoSVG(48, 'login');
+        if (sidebar) sidebar.innerHTML = createLogoSVG(38, 'sidebar');
+        if (topbar) topbar.innerHTML = createLogoSVG(32, 'topbar');
+      }
+
+      function syncBindings() {
+        document.querySelectorAll('[data-bind="schoolName"]').forEach(el => {
+          el.textContent = state.school.name;
+        });
+        document.querySelectorAll('[data-bind="schoolMotto"]').forEach(el => {
+          el.textContent = state.school.motto;
+        });
+        document.querySelectorAll('[data-bind="schoolPhone"]').forEach(el => {
+          el.textContent = state.school.phone;
+        });
+        const wa = document.getElementById('whatsapp-link');
+        if (wa) {
+          const digits = state.school.phone.replace(/\D/g, '').replace(/^0/, '254');
+          wa.href = 'https://wa.me/' + digits;
+        }
+      }
+
+      // =====================================================================
+      // VIEW SWITCHING (Reliable CSS class toggling)
+      // =====================================================================
+      function showView(viewName) {
+        const pub = document.getElementById('view-public');
+        const login = document.getElementById('view-login');
+        const app = document.getElementById('view-app');
+
+        pub.classList.add('hidden');
+        login.classList.add('hidden');
+        app.classList.add('hidden');
+        closeSidebar();
+
+        if (viewName === 'public') {
+          pub.classList.remove('hidden');
+          renderPublicSections();
+        } else if (viewName === 'login') {
+          login.classList.remove('hidden');
+        } else {
+          app.classList.remove('hidden');
+          renderSidebarNav();
+          renderAppPage();
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function openSidebar() {
+        document.getElementById('app-sidebar').classList.remove('-translate-x-full');
+        document.getElementById('sidebar-backdrop').classList.remove('hidden');
+      }
+
+      function closeSidebar() {
+        document.getElementById('app-sidebar').classList.add('-translate-x-full');
+        document.getElementById('sidebar-backdrop').classList.add('hidden');
+      }
+
+      // =====================================================================
+      // PUBLIC SECTIONS
+      // =====================================================================
+      function renderPublicSections() {
+        const coursesGrid = document.getElementById('public-courses-grid');
+        if (coursesGrid) {
+          coursesGrid.innerHTML = state.courses.map(c => `
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+              <div>
+                <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-navy text-gold">${escapeHtml(c.code)}</span>
+                <h3 class="text-base font-bold text-navy mt-3">${escapeHtml(c.name)}</h3>
+                <p class="text-xs text-slate-500 mt-1">${c.lessons === 0 ? 'Direct exam' : c.lessons + (c.lessons === 1 ? ' class' : ' classes')} &bull; ${escapeHtml(c.duration)}</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                <span class="text-lg font-extrabold text-navy">${formatKES(c.fee)}</span>
+                <button type="button" data-action="go-login" class="text-xs font-semibold text-navy hover:underline cursor-pointer">Enroll &rarr;</button>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        const fleetGrid = document.getElementById('public-fleet-grid');
+        if (fleetGrid) {
+          fleetGrid.innerHTML = state.vehicles.map(v => `
+            <div class="bg-surface rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-navy text-gold">${escapeHtml(v.reg)}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">${escapeHtml(v.status)}</span>
+              </div>
+              <h3 class="text-base font-bold text-navy">${escapeHtml(v.model)}</h3>
+              <p class="text-xs text-slate-600 mt-1">${escapeHtml(v.detail)}</p>
+              <p class="text-[11px] text-slate-500 mt-2">Branch: ${escapeHtml(v.branch)}</p>
+            </div>
+          `).join('');
+        }
+      }
+
+      // =====================================================================
+      // SIDEBAR NAVIGATION
+      // =====================================================================
+      const NAV_ITEMS = [
+        { section: null, id: 'dashboard', label: 'Dashboard' },
+        { section: 'LEARNERS', id: 'learners', label: 'Learners' },
+        { section: null, id: 'enrollments', label: 'Enrollments' },
+        { section: null, id: 'payments', label: 'Payments' },
+        { section: null, id: 'lessons', label: 'Lessons' },
+        { section: null, id: 'exams', label: 'Exams' },
+        { section: 'SCHOOL', id: 'courses', label: 'Courses' },
+        { section: null, id: 'instructors', label: 'Instructors' },
+        { section: null, id: 'vehicles', label: 'Vehicles' },
+      ];
+
+      function renderSidebarNav() {
+        const nav = document.getElementById('sidebar-nav');
+        if (!nav) return;
+        nav.innerHTML = NAV_ITEMS.map(item => {
+          const isActive = state.activePage === item.id || (item.id === 'learners' && state.activePage === 'learner-profile');
+          const header = item.section
+            ? `<div class="pt-4 pb-1 px-3 text-[11px] font-bold tracking-wider text-slate-400 uppercase">${item.section}</div>`
+            : '';
+          return `
+            ${header}
+            <button type="button" data-nav="${item.id}" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition cursor-pointer ${
+              isActive ? 'bg-white/15 text-gold border border-gold/30' : 'text-slate-300 hover:bg-white/5 hover:text-white'
+            }">
+              <span>${item.label}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      // =====================================================================
+      // APP PAGES
+      // =====================================================================
+      function renderAppPage() {
+        const main = document.getElementById('app-content');
+        if (!main) return;
+        const page = state.activePage;
+
+        if (page === 'dashboard') main.innerHTML = renderDashboard();
+        else if (page === 'learners') main.innerHTML = renderLearners();
+        else if (page === 'learner-profile') main.innerHTML = renderLearnerProfile();
+        else if (page === 'enrollments') main.innerHTML = renderEnrollments();
+        else if (page === 'payments') main.innerHTML = renderPayments();
+        else if (page === 'lessons') main.innerHTML = renderLessons();
+        else if (page === 'exams') main.innerHTML = renderExams();
+        else if (page === 'courses') main.innerHTML = renderCourses();
+        else if (page === 'instructors') main.innerHTML = renderInstructors();
+        else if (page === 'vehicles') main.innerHTML = renderVehicles();
+        else if (page === 'settings') main.innerHTML = renderSettings();
+        else main.innerHTML = renderDashboard();
+      }
+
+      function renderDashboard() {
+        const k = state.kpis;
+        return `
+          <div class="space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h1 class="text-2xl font-bold text-navy">Dashboard</h1>
+                <p class="text-sm text-slate-500">Overview of enrollments, revenue, and lesson activity.</p>
+              </div>
+              <button type="button" data-action="refresh-dash" class="self-start sm:self-auto bg-white border border-slate-200 hover:bg-slate-50 text-navy text-sm font-medium px-4 py-2 rounded-lg shadow-sm cursor-pointer">
+                &#8635; Refresh
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+              <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5">
+                <div class="text-xs font-medium text-slate-500">Active Enrollments</div>
+                <div class="text-3xl font-extrabold text-navy mt-2">${k.activeEnrollments}</div>
+                <div class="text-xs text-slate-400 mt-1">All time, in progress</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5">
+                <div class="text-xs font-medium text-slate-500">New Enrollments</div>
+                <div class="text-3xl font-extrabold text-navy mt-2">${k.newEnrollments}</div>
+                <div class="text-xs text-slate-400 mt-1">Current period</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5">
+                <div class="text-xs font-medium text-slate-500">Revenue</div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-navy mt-2">${formatKES(k.revenue)}</div>
+                <div class="text-xs text-slate-400 mt-1">Payments received</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5">
+                <div class="text-xs font-medium text-slate-500">Lessons Taught</div>
+                <div class="text-3xl font-extrabold text-navy mt-2">${k.lessonsTaught}</div>
+                <div class="text-xs text-slate-400 mt-1">Completed practicals</div>
+              </div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-4">
+              <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5">
+                <div class="flex items-center justify-between mb-3">
+                  <h2 class="text-sm font-bold text-navy">Recent Payments</h2>
+                  <button type="button" data-nav="payments" class="text-xs font-semibold text-navy hover:underline cursor-pointer">View all &rarr;</button>
+                </div>
+                <div class="divide-y divide-slate-100 text-sm">
+                  ${state.payments.slice(0, 4).map(p => `
+                    <div class="py-2.5 flex items-center justify-between gap-2">
+                      <div class="min-w-0">
+                        <div class="font-medium text-navy truncate">${escapeHtml(p.learnerName)}</div>
+                        <div class="text-xs text-slate-500 font-mono">${escapeHtml(p.txCode)} &bull; ${escapeHtml(p.course)}</div>
+                      </div>
+                      <div class="font-bold text-emerald-700 shrink-0">${formatKES(p.amount)}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5">
+                <div class="flex items-center justify-between mb-3">
+                  <h2 class="text-sm font-bold text-navy">Training Fleet</h2>
+                  <button type="button" data-nav="vehicles" class="text-xs font-semibold text-navy hover:underline cursor-pointer">Manage &rarr;</button>
+                </div>
+                <div class="divide-y divide-slate-100 text-sm">
+                  ${state.vehicles.map(v => `
+                    <div class="py-2.5 flex items-center justify-between gap-2">
+                      <div>
+                        <div class="font-semibold text-navy">${escapeHtml(v.model)} <span class="font-mono text-xs text-slate-500">(${escapeHtml(v.reg)})</span></div>
+                        <div class="text-xs text-slate-500">${escapeHtml(v.detail)}</div>
+                      </div>
+                      <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700">${escapeHtml(v.status)}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderLearners() {
+        const q = state.searchLearners.toLowerCase();
+        const filtered = state.learners.filter(l =>
+          l.name.toLowerCase().includes(q) ||
+          l.idNumber.toLowerCase().includes(q) ||
+          l.phone.includes(q) ||
+          l.branch.toLowerCase().includes(q)
+        );
+        return `
+          <div class="space-y-5">
+            <div>
+              <h1 class="text-2xl font-bold text-navy">Learners</h1>
+              <p class="text-sm text-slate-500">Select a learner to manage enrollments, payments, lessons, and exams.</p>
+              <button type="button" data-action="modal-new-learner" class="mt-4 bg-navy hover:bg-navy-light text-white text-sm font-semibold px-4 py-2.5 rounded-lg shadow-sm border border-gold/40 cursor-pointer">
+                + New learner
+              </button>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+              <div class="p-4 border-b border-slate-100">
+                <input type="text" id="search-learners-input" placeholder="Search learners..." value="${escapeHtml(state.searchLearners)}" class="w-full max-w-md rounded-lg border border-slate-200 px-3.5 py-2 text-sm focus:border-navy focus:outline-none" />
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm whitespace-nowrap">
+                  <thead class="bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                    <tr>
+                      <th class="px-4 py-3">Name</th>
+                      <th class="px-4 py-3">ID Number</th>
+                      <th class="px-4 py-3">Phone</th>
+                      <th class="px-4 py-3">Branch</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    ${filtered.map(l => `
+                      <tr data-open-learner="${l.id}" class="hover:bg-amber-50/40 cursor-pointer transition">
+                        <td class="px-4 py-3.5 font-semibold text-navy">${escapeHtml(l.name)}</td>
+                        <td class="px-4 py-3.5 text-slate-600">${escapeHtml(l.idNumber)}</td>
+                        <td class="px-4 py-3.5 text-slate-600">${escapeHtml(l.phone)}</td>
+                        <td class="px-4 py-3.5 text-xs font-semibold text-slate-700">${escapeHtml(l.branch)}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderLearnerProfile() {
+        const learner = state.learners.find(l => l.id === state.selectedLearnerId) || state.learners[0];
+        const enrollments = state.enrollments.filter(e => e.learnerId === learner.id);
+        const totalPaid = enrollments.reduce((s, e) => s + e.paid, 0);
+        const totalFee = enrollments.reduce((s, e) => s + e.fee, 0);
+        const outstanding = Math.max(0, totalFee - totalPaid);
+
+        return `
+          <div class="space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <button type="button" data-nav="learners" class="text-xs font-medium text-slate-500 hover:text-navy mb-1 cursor-pointer">&larr; Back to learners</button>
+                <h1 class="text-2xl font-bold text-navy">${escapeHtml(learner.name)}</h1>
+              </div>
+              <button type="button" data-action="modal-new-enrollment" data-learner-id="${learner.id}" class="self-start sm:self-auto bg-navy hover:bg-navy-light text-white text-sm font-semibold px-4 py-2 rounded-lg shadow-sm border border-gold/40 cursor-pointer">
+                + New enrollment
+              </button>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5">
+              <h2 class="text-sm font-bold text-navy pb-3 border-b border-slate-100">Details</h2>
+              <div class="divide-y divide-slate-50 text-sm">
+                <div class="py-2.5 flex justify-between"><span class="text-slate-500">Status</span><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700">${escapeHtml(learner.status)}</span></div>
+                <div class="py-2.5 flex justify-between"><span class="text-slate-500">Phone</span><span class="font-medium text-navy">${escapeHtml(learner.phone)}</span></div>
+                <div class="py-2.5 flex justify-between"><span class="text-slate-500">ID Number</span><span class="font-medium text-navy">${escapeHtml(learner.idNumber)}</span></div>
+                <div class="py-2.5 flex justify-between"><span class="text-slate-500">Branch</span><span class="font-medium text-navy">${escapeHtml(learner.branch)}</span></div>
+                <div class="py-2.5 flex justify-between"><span class="text-slate-500">Registered by</span><span class="font-medium text-navy">${escapeHtml(learner.registeredBy)}</span></div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5">
+              <h2 class="text-sm font-bold text-navy pb-3 border-b border-slate-100">Account</h2>
+              <div class="grid grid-cols-2 gap-4 pt-3">
+                <div>
+                  <div class="text-xs text-slate-500">Total paid</div>
+                  <div class="text-xl font-extrabold text-navy mt-1">${formatKES(totalPaid)}</div>
+                </div>
+                <div>
+                  <div class="text-xs text-slate-500">Outstanding</div>
+                  <div class="text-xl font-extrabold ${outstanding > 0 ? 'text-rose-600' : 'text-emerald-700'} mt-1">${formatKES(outstanding)}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5">
+              <h2 class="text-sm font-bold text-navy pb-3 border-b border-slate-100">Enrollments (${enrollments.length})</h2>
+              <div class="space-y-4 pt-4">
+                ${enrollments.length === 0 ? `<p class="text-sm text-slate-400">No enrollments yet. Click "+ New enrollment" to add a course.</p>` : ''}
+                ${enrollments.map(en => {
+                  const payPct = Math.min(100, Math.round((en.paid / Math.max(1, en.fee)) * 100));
+                  const paidFull = en.paid >= en.fee;
+                  const unlocked = en.lessonsTotal > 0 ? Math.min(en.lessonsTotal, Math.floor((en.paid / Math.max(1, en.fee)) * en.lessonsTotal)) : 0;
+                  const remainingUnlocked = Math.max(0, unlocked - en.lessonsCompleted);
+                  const lessonPct = en.lessonsTotal > 0 ? Math.min(100, Math.round((en.lessonsCompleted / en.lessonsTotal) * 100)) : 100;
+
+                  return `
+                    <div class="border border-slate-200 rounded-xl p-4 space-y-4">
+                      <div class="flex flex-wrap items-start justify-between gap-2">
+                        <div>
+                          <div class="flex items-center gap-2">
+                            <span class="text-base font-bold text-navy">${escapeHtml(en.course)}</span>
+                            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700">${escapeHtml(en.status)}</span>
+                          </div>
+                          <div class="text-xs text-slate-500 mt-0.5">Enrolled ${escapeHtml(en.enrolledDate)}</div>
+                        </div>
+                        <button type="button" data-action="modal-receipt" data-learner-id="${learner.id}" data-enrollment-id="${en.id}" class="text-xs font-semibold text-navy hover:text-gold cursor-pointer">
+                          View Receipt
+                        </button>
+                      </div>
+
+                      <div>
+                        <div class="flex justify-between text-xs font-medium mb-1">
+                          <span class="text-slate-600">Paid</span>
+                          <span class="text-navy font-semibold">${formatKES(en.paid)} / ${formatKES(en.fee)}</span>
+                        </div>
+                        <div class="h-2.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                          <div class="h-full ${paidFull ? 'bg-emerald-500' : 'bg-navy'} rounded-full" style="width:${payPct}%"></div>
+                        </div>
+                        <div class="text-xs text-slate-500 mt-1">${paidFull ? 'Fully paid' : formatKES(en.fee - en.paid) + ' balance remaining'}</div>
+                      </div>
+
+                      <div>
+                        <div class="flex justify-between text-xs font-medium mb-1">
+                          <span class="text-slate-600">Lessons</span>
+                          <span class="text-navy font-semibold">${en.lessonsTotal === 0 ? 'Direct exam' : en.lessonsCompleted + ' / ' + en.lessonsTotal}</span>
+                        </div>
+                        <div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+                          <div class="h-full bg-gold rounded-full" style="width:${lessonPct}%"></div>
+                        </div>
+                        <div class="text-xs text-slate-500 mt-1">${en.lessonsTotal === 0 ? 'No classes required' : remainingUnlocked + ' more unlocked by payments so far'}</div>
+                      </div>
+
+                      <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
+                        <button type="button" data-action="modal-payment" data-learner-id="${learner.id}" data-enrollment-id="${en.id}" class="px-3 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-navy shadow-sm cursor-pointer">
+                          Record payment
+                        </button>
+                        <button type="button" data-action="modal-lesson" data-learner-id="${learner.id}" data-enrollment-id="${en.id}" class="px-3 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-navy shadow-sm cursor-pointer">
+                          Book lesson
+                        </button>
+                        <button type="button" data-action="modal-exam" data-learner-id="${learner.id}" data-enrollment-id="${en.id}" class="px-3 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-navy shadow-sm cursor-pointer">
+                          Schedule exam
+                        </button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderEnrollments() {
+        return `
+          <div class="space-y-5">
+            <div>
+              <h1 class="text-2xl font-bold text-navy">Enrollments</h1>
+              <p class="text-sm text-slate-500">All active and completed learner enrollments.</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-x-auto">
+              <table class="w-full text-left text-sm whitespace-nowrap">
+                <thead class="bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  <tr>
+                    <th class="px-4 py-3">Learner</th>
+                    <th class="px-4 py-3">Course</th>
+                    <th class="px-4 py-3">Paid / Fee</th>
+                    <th class="px-4 py-3">Lessons</th>
+                    <th class="px-4 py-3">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${state.enrollments.map(en => {
+                    const l = state.learners.find(x => x.id === en.learnerId);
+                    return `
+                      <tr data-open-learner="${en.learnerId}" class="hover:bg-amber-50/40 cursor-pointer">
+                        <td class="px-4 py-3.5 font-medium text-navy">${l ? escapeHtml(l.name) : 'Unknown'}</td>
+                        <td class="px-4 py-3.5 font-semibold text-navy">${escapeHtml(en.course)}</td>
+                        <td class="px-4 py-3.5 text-slate-600">${formatKES(en.paid)} / ${formatKES(en.fee)}</td>
+                        <td class="px-4 py-3.5 text-slate-600">${en.lessonsTotal === 0 ? 'Direct exam' : en.lessonsCompleted + ' / ' + en.lessonsTotal}</td>
+                        <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700">${escapeHtml(en.status)}</span></td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderPayments() {
+        const q = state.searchPayments.toLowerCase();
+        const filtered = state.payments.filter(p =>
+          p.txCode.toLowerCase().includes(q) ||
+          p.learnerName.toLowerCase().includes(q) ||
+          p.course.toLowerCase().includes(q)
+        );
+        return `
+          <div class="space-y-5">
+            <div>
+              <h1 class="text-2xl font-bold text-navy">Payments</h1>
+              <p class="text-sm text-slate-500">M-PESA fee payments ledger.</p>
+              <button type="button" data-action="modal-payment" class="mt-4 bg-navy hover:bg-navy-light text-white text-sm font-semibold px-4 py-2.5 rounded-lg shadow-sm border border-gold/40 cursor-pointer">
+                + New payment
+              </button>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+              <div class="p-4 border-b border-slate-100">
+                <input type="text" id="search-payments-input" placeholder="Search payments..." value="${escapeHtml(state.searchPayments)}" class="w-full max-w-md rounded-lg border border-slate-200 px-3.5 py-2 text-sm focus:border-navy focus:outline-none" />
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm whitespace-nowrap">
+                  <thead class="bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                    <tr>
+                      <th class="px-4 py-3">Date</th>
+                      <th class="px-4 py-3">Transaction</th>
+                      <th class="px-4 py-3">Learner</th>
+                      <th class="px-4 py-3">Course</th>
+                      <th class="px-4 py-3 text-right">Amount</th>
+                      <th class="px-4 py-3 text-right">Receipt</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    ${filtered.map(p => `
+                      <tr class="hover:bg-slate-50">
+                        <td class="px-4 py-3.5 text-slate-600">${escapeHtml(p.date)}</td>
+                        <td class="px-4 py-3.5 font-mono text-xs font-semibold text-navy">${escapeHtml(p.txCode)}</td>
+                        <td class="px-4 py-3.5 font-medium text-navy">${escapeHtml(p.learnerName)}</td>
+                        <td class="px-4 py-3.5 text-slate-600">${escapeHtml(p.course)}</td>
+                        <td class="px-4 py-3.5 text-right font-bold text-emerald-700">${formatKES(p.amount)}</td>
+                        <td class="px-4 py-3.5 text-right">
+                          <button type="button" data-action="modal-pay-receipt" data-payment-id="${p.id}" class="text-xs font-semibold text-navy hover:text-gold cursor-pointer">View</button>
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderLessons() {
+        return `
+          <div class="space-y-5">
+            <div>
+              <h1 class="text-2xl font-bold text-navy">Lessons</h1>
+              <p class="text-sm text-slate-500">Scheduled and completed driving lessons.</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-x-auto">
+              <table class="w-full text-left text-sm whitespace-nowrap">
+                <thead class="bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  <tr>
+                    <th class="px-4 py-3">Date &amp; Time</th>
+                    <th class="px-4 py-3">Learner</th>
+                    <th class="px-4 py-3">Course</th>
+                    <th class="px-4 py-3">Instructor</th>
+                    <th class="px-4 py-3">Vehicle</th>
+                    <th class="px-4 py-3">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${state.lessons.map(ls => `
+                    <tr>
+                      <td class="px-4 py-3.5 text-slate-600">${escapeHtml(ls.date)} &bull; ${escapeHtml(ls.time)}</td>
+                      <td class="px-4 py-3.5 font-medium text-navy">${escapeHtml(ls.learnerName)}</td>
+                      <td class="px-4 py-3.5 text-slate-600">${escapeHtml(ls.course)}</td>
+                      <td class="px-4 py-3.5 text-slate-600">${escapeHtml(ls.instructor)}</td>
+                      <td class="px-4 py-3.5 font-mono text-xs">${escapeHtml(ls.vehicle)}</td>
+                      <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${ls.status === 'Completed' ? 'bg-emerald-50 text-emerald-700' : 'bg-sky-50 text-sky-700'}">${escapeHtml(ls.status)}</span></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderExams() {
+        return `
+          <div class="space-y-5">
+            <div>
+              <h1 class="text-2xl font-bold text-navy">Exams</h1>
+              <p class="text-sm text-slate-500">NTSA theory and practical exam schedules.</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-x-auto">
+              <table class="w-full text-left text-sm whitespace-nowrap">
+                <thead class="bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  <tr>
+                    <th class="px-4 py-3">Learner</th>
+                    <th class="px-4 py-3">Course</th>
+                    <th class="px-4 py-3">Exam Date</th>
+                    <th class="px-4 py-3">Type</th>
+                    <th class="px-4 py-3">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${state.exams.map(ex => `
+                    <tr>
+                      <td class="px-4 py-3.5 font-medium text-navy">${escapeHtml(ex.learnerName)}</td>
+                      <td class="px-4 py-3.5 text-slate-600">${escapeHtml(ex.course)}</td>
+                      <td class="px-4 py-3.5 text-slate-600">${escapeHtml(ex.date)}</td>
+                      <td class="px-4 py-3.5 text-slate-600">${escapeHtml(ex.type)}</td>
+                      <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${ex.status === 'Passed' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}">${escapeHtml(ex.status)}</span></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderCourses() {
+        return `
+          <div class="space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h1 class="text-2xl font-bold text-navy">Courses</h1>
+                <p class="text-sm text-slate-500">Complete fee structure and class counts (editable in Settings).</p>
+              </div>
+              <button type="button" data-nav="settings" class="self-start sm:self-auto bg-white border border-slate-200 hover:bg-slate-50 text-navy text-sm font-semibold px-4 py-2 rounded-lg shadow-sm cursor-pointer">
+                Edit fees in Settings
+              </button>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+              ${state.courses.map(c => `
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 flex flex-col justify-between">
+                  <div>
+                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-navy text-gold">${escapeHtml(c.code)}</span>
+                    <h3 class="text-base font-bold text-navy mt-3">${escapeHtml(c.name)}</h3>
+                    <p class="text-xs text-slate-500 mt-1">${c.lessons === 0 ? 'Direct exam' : c.lessons + (c.lessons === 1 ? ' class' : ' classes')} &bull; ${escapeHtml(c.duration)}</p>
+                  </div>
+                  <div class="mt-4 pt-3 border-t border-slate-100 text-xl font-extrabold text-navy">${formatKES(c.fee)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderInstructors() {
+        return `
+          <div class="space-y-5">
+            <div>
+              <h1 class="text-2xl font-bold text-navy">Instructors</h1>
+              <p class="text-sm text-slate-500">NTSA-accredited driving instructors.</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-x-auto">
+              <table class="w-full text-left text-sm whitespace-nowrap">
+                <thead class="bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  <tr>
+                    <th class="px-4 py-3">Name</th>
+                    <th class="px-4 py-3">License No.</th>
+                    <th class="px-4 py-3">Specialty</th>
+                    <th class="px-4 py-3">Branch</th>
+                    <th class="px-4 py-3">Phone</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${state.instructors.map(i => `
+                    <tr>
+                      <td class="px-4 py-3.5 font-medium text-navy">${escapeHtml(i.name)}</td>
+                      <td class="px-4 py-3.5 font-mono text-xs text-slate-600">${escapeHtml(i.license)}</td>
+                      <td class="px-4 py-3.5 text-slate-600">${escapeHtml(i.specialty)}</td>
+                      <td class="px-4 py-3.5 text-slate-600">${escapeHtml(i.branch)}</td>
+                      <td class="px-4 py-3.5 text-slate-600">${escapeHtml(i.phone)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderVehicles() {
+        return `
+          <div class="space-y-5">
+            <div>
+              <h1 class="text-2xl font-bold text-navy">Vehicles</h1>
+              <p class="text-sm text-slate-500">Branded training fleet across branches.</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-x-auto">
+              <table class="w-full text-left text-sm whitespace-nowrap">
+                <thead class="bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  <tr>
+                    <th class="px-4 py-3">Reg. Plate</th>
+                    <th class="px-4 py-3">Model</th>
+                    <th class="px-4 py-3">Details</th>
+                    <th class="px-4 py-3">Branch</th>
+                    <th class="px-4 py-3">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${state.vehicles.map(v => `
+                    <tr>
+                      <td class="px-4 py-3.5 font-mono font-bold text-navy">${escapeHtml(v.reg)}</td>
+                      <td class="px-4 py-3.5 font-semibold text-navy">${escapeHtml(v.model)}</td>
+                      <td class="px-4 py-3.5 text-slate-600">${escapeHtml(v.detail)}</td>
+                      <td class="px-4 py-3.5 text-slate-600">${escapeHtml(v.branch)}</td>
+                      <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700">${escapeHtml(v.status)}</span></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderSettings() {
+        return `
+          <div class="space-y-6 max-w-2xl">
+            <div>
+              <h1 class="text-2xl font-bold text-navy">Settings</h1>
+              <p class="text-sm text-slate-500">Changes are saved automatically to your browser storage.</p>
+            </div>
+            <form id="settings-form" class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-5">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1.5">School Name</label>
+                  <input id="set-name" type="text" value="${escapeHtml(state.school.name)}" required class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1.5">Phone / WhatsApp</label>
+                  <input id="set-phone" type="text" value="${escapeHtml(state.school.phone)}" required class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1.5">Motto</label>
+                <input id="set-motto" type="text" value="${escapeHtml(state.school.motto)}" required class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm" />
+              </div>
+              <div class="pt-3 border-t border-slate-100">
+                <h2 class="text-sm font-bold text-navy mb-3">Course Fees &amp; Classes (KES)</h2>
+                <div class="space-y-2.5">
+                  ${state.courses.map((c, idx) => `
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center bg-slate-50 p-3 rounded-xl border border-slate-200/70">
+                      <div class="text-xs font-bold text-navy">${escapeHtml(c.code)}</div>
+                      <div>
+                        <label class="block text-[10px] text-slate-500">Fee (KES)</label>
+                        <input type="number" min="0" step="50" id="set-fee-${idx}" value="${c.fee}" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm" />
+                      </div>
+                      <div>
+                        <label class="block text-[10px] text-slate-500">Classes</label>
+                        <input type="number" min="0" id="set-lessons-${idx}" value="${c.lessons}" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm" />
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-3">
+                <button type="submit" class="bg-navy hover:bg-navy-light text-white text-sm font-semibold px-5 py-2.5 rounded-lg shadow-sm border border-gold/40 cursor-pointer">
+                  Save changes
+                </button>
+                <button type="button" id="reset-demo-btn" class="bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold px-4 py-2.5 rounded-lg cursor-pointer">
+                  Reset demo data
+                </button>
+              </div>
+            </form>
+          </div>
+        `;
+      }
+
+      // =====================================================================
+      // MODALS
+      // =====================================================================
+      function openModal(title, bodyHtml) {
+        const container = document.getElementById('modal-container');
+        container.classList.remove('hidden');
+        container.innerHTML = `
+          <div id="modal-overlay" class="fixed inset-0 z-[100] bg-slate-900/50 backdrop-blur-[1px] flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-md overflow-hidden fade-in">
+              <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+                <h3 class="text-base font-bold text-navy">${escapeHtml(title)}</h3>
+                <button type="button" id="modal-close-btn" class="p-1 text-slate-400 hover:text-navy cursor-pointer text-xl leading-none">&times;</button>
+              </div>
+              <div class="p-5">${bodyHtml}</div>
+            </div>
+          </div>
+        `;
+        document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+        document.getElementById('modal-overlay').addEventListener('click', function (e) {
+          if (e.target === this) closeModal();
+        });
+      }
+
+      function closeModal() {
+        const container = document.getElementById('modal-container');
+        container.classList.add('hidden');
+        container.innerHTML = '';
+      }
+
+      function openNewLearnerModal() {
+        openModal('New Learner', `
+          <form id="form-new-learner" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Full Name</label>
+              <input id="nl-name" required placeholder="e.g., Mary Wanjiru" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">ID Number</label>
+                <input id="nl-id" required placeholder="34567890" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Phone</label>
+                <input id="nl-phone" required placeholder="0712345678" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Branch</label>
+              <select id="nl-branch" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
+                ${state.school.branches.map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="pt-2 flex justify-end gap-2">
+              <button type="button" id="cancel-modal-btn" class="px-4 py-2 text-sm text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">Cancel</button>
+              <button type="submit" class="px-4 py-2 text-sm font-semibold text-white bg-navy rounded-lg cursor-pointer">Save learner</button>
+            </div>
+          </form>
+        `);
+        document.getElementById('cancel-modal-btn').addEventListener('click', closeModal);
+        document.getElementById('form-new-learner').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const newId = state.learners.length ? Math.max(...state.learners.map(l => l.id)) + 1 : 1;
+          state.learners.unshift({
+            id: newId,
+            name: document.getElementById('nl-name').value.trim(),
+            idNumber: document.getElementById('nl-id').value.trim(),
+            phone: document.getElementById('nl-phone').value.trim(),
+            branch: document.getElementById('nl-branch').value,
+            status: 'Active',
+            registeredBy: 'J Mutua',
+          });
+          state.kpis.newEnrollments += 1;
+          saveState();
+          closeModal();
+          showToast('Learner added successfully!');
+          renderAppPage();
+        });
+      }
+
+      function openNewEnrollmentModal(learnerId) {
+        openModal('New Enrollment', `
+          <form id="form-new-enrollment" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Course</label>
+              <select id="ne-course" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
+                ${state.courses.map(c => `<option value="${escapeHtml(c.code)}">${escapeHtml(c.code)} — ${formatKES(c.fee)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="pt-2 flex justify-end gap-2">
+              <button type="button" id="cancel-modal-btn" class="px-4 py-2 text-sm text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">Cancel</button>
+              <button type="submit" class="px-4 py-2 text-sm font-semibold text-white bg-navy rounded-lg cursor-pointer">Enroll</button>
+            </div>
+          </form>
+        `);
+        document.getElementById('cancel-modal-btn').addEventListener('click', closeModal);
+        document.getElementById('form-new-enrollment').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const code = document.getElementById('ne-course').value;
+          const course = state.courses.find(c => c.code === code);
+          if (!course) return;
+          state.enrollments.push({
+            id: Date.now(),
+            learnerId,
+            course: course.code,
+            enrolledDate: '31 Dec 2026',
+            fee: course.fee,
+            paid: 0,
+            lessonsCompleted: 0,
+            lessonsTotal: course.lessons,
+            examDate: 'TBD',
+            examStatus: 'Pending',
+            status: 'Active',
+          });
+          state.kpis.activeEnrollments += 1;
+          saveState();
+          closeModal();
+          showToast('Enrolled in ' + course.code);
+          renderAppPage();
+        });
+      }
+
+      function openPaymentModal(learnerId, enrollmentId) {
+        const target = learnerId ? state.learners.find(l => l.id === learnerId) : state.learners[0];
+        openModal('Record Payment', `
+          <form id="form-payment" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Learner</label>
+              <select id="pay-learner" ${learnerId ? 'disabled' : ''} class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
+                ${state.learners.map(l => `<option value="${l.id}" ${target && l.id === target.id ? 'selected' : ''}>${escapeHtml(l.name)}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Amount (KES)</label>
+              <input id="pay-amount" type="number" min="1" value="4000" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">M-PESA Transaction Code</label>
+              <input id="pay-code" type="text" value="${generateMpesaCode()}" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono" />
+            </div>
+            <div class="pt-2 flex justify-end gap-2">
+              <button type="button" id="cancel-modal-btn" class="px-4 py-2 text-sm text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">Cancel</button>
+              <button type="submit" class="px-4 py-2 text-sm font-semibold text-white bg-navy rounded-lg cursor-pointer">Save payment</button>
+            </div>
+          </form>
+        `);
+        document.getElementById('cancel-modal-btn').addEventListener('click', closeModal);
+        document.getElementById('form-payment').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const amount = Number(document.getElementById('pay-amount').value);
+          const txCode = document.getElementById('pay-code').value.trim().toUpperCase();
+          const lId = learnerId || Number(document.getElementById('pay-learner').value);
+          const learner = state.learners.find(l => l.id === lId);
+          if (!learner) return;
+          const en = enrollmentId
+            ? state.enrollments.find(x => x.id === enrollmentId)
+            : state.enrollments.find(x => x.learnerId === lId);
+          if (en) en.paid += amount;
+          state.payments.unshift({
+            id: Date.now(),
+            date: '31 Dec 2026',
+            txCode,
+            learnerId: learner.id,
+            learnerName: learner.name,
+            course: en ? en.course : '—',
+            amount,
+            method: 'M-PESA',
+          });
+          state.kpis.revenue += amount;
+          saveState();
+          closeModal();
+          showToast('Recorded ' + formatKES(amount));
+          renderAppPage();
+        });
+      }
+
+      function openBookLessonModal(learnerId, enrollmentId) {
+        openModal('Book Lesson', `
+          <form id="form-lesson" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Date</label>
+              <input id="bl-date" type="date" value="2027-01-02" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Instructor</label>
+              <select id="bl-inst" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
+                ${state.instructors.map(i => `<option value="${escapeHtml(i.name)}">${escapeHtml(i.name)}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Vehicle</label>
+              <select id="bl-veh" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
+                ${state.vehicles.map(v => `<option value="${escapeHtml(v.reg)}">${escapeHtml(v.model)} (${escapeHtml(v.reg)})</option>`).join('')}
+              </select>
+            </div>
+            <div class="pt-2 flex justify-end gap-2">
+              <button type="button" id="cancel-modal-btn" class="px-4 py-2 text-sm text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">Cancel</button>
+              <button type="submit" class="px-4 py-2 text-sm font-semibold text-white bg-navy rounded-lg cursor-pointer">Book lesson</button>
+            </div>
+          </form>
+        `);
+        document.getElementById('cancel-modal-btn').addEventListener('click', closeModal);
+        document.getElementById('form-lesson').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const learner = state.learners.find(l => l.id === learnerId);
+          const en = state.enrollments.find(x => x.id === enrollmentId);
+          if (en && en.lessonsTotal > 0 && en.lessonsCompleted < en.lessonsTotal) {
+            en.lessonsCompleted += 1;
+          }
+          state.lessons.unshift({
+            id: Date.now(),
+            date: document.getElementById('bl-date').value,
+            time: '10:00 AM',
+            learnerName: learner ? learner.name : 'Learner',
+            course: en ? en.course : '—',
+            instructor: document.getElementById('bl-inst').value,
+            vehicle: document.getElementById('bl-veh').value,
+            status: 'Scheduled',
+          });
+          state.kpis.lessonsTaught += 1;
+          saveState();
+          closeModal();
+          showToast('Lesson booked!');
+          renderAppPage();
+        });
+      }
+
+      function openScheduleExamModal(learnerId, enrollmentId) {
+        openModal('Schedule Exam', `
+          <form id="form-exam" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Exam Date</label>
+              <input id="se-date" type="date" value="2027-01-20" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Status</label>
+              <select id="se-status" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
+                <option value="Scheduled">Scheduled</option>
+                <option value="Pending">Pending</option>
+                <option value="Passed">Passed</option>
+              </select>
+            </div>
+            <div class="pt-2 flex justify-end gap-2">
+              <button type="button" id="cancel-modal-btn" class="px-4 py-2 text-sm text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">Cancel</button>
+              <button type="submit" class="px-4 py-2 text-sm font-semibold text-white bg-navy rounded-lg cursor-pointer">Save exam</button>
+            </div>
+          </form>
+        `);
+        document.getElementById('cancel-modal-btn').addEventListener('click', closeModal);
+        document.getElementById('form-exam').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const learner = state.learners.find(l => l.id === learnerId);
+          const en = state.enrollments.find(x => x.id === enrollmentId);
+          const date = document.getElementById('se-date').value;
+          const status = document.getElementById('se-status').value;
+          if (en) { en.examDate = date; en.examStatus = status; }
+          state.exams.unshift({
+            id: Date.now(),
+            learnerName: learner ? learner.name : 'Learner',
+            course: en ? en.course : '—',
+            date,
+            type: 'NTSA Test',
+            status,
+          });
+          saveState();
+          closeModal();
+          showToast('Exam scheduled!');
+          renderAppPage();
+        });
+      }
+
+      function openReceiptModal(title, rows, copyText) {
+        openModal(title, `
+          <div id="receipt-printable" class="space-y-3 text-sm">
+            <div class="flex items-center gap-3 pb-3 border-b border-slate-100">
+              ${createLogoSVG(42, 'receipt')}
+              <div>
+                <div class="font-extrabold text-navy">${escapeHtml(state.school.name)}</div>
+                <div class="text-xs text-slate-500">${escapeHtml(state.school.motto)} &bull; ${escapeHtml(state.school.phone)}</div>
+              </div>
+            </div>
+            ${rows.map(r => `<div class="flex justify-between gap-4"><span class="text-slate-500">${escapeHtml(r[0])}</span><span class="${r[2] || 'font-semibold text-navy'}">${escapeHtml(r[1])}</span></div>`).join('')}
+          </div>
+          <div class="mt-5 flex justify-end gap-2">
+            <button type="button" id="copy-receipt-btn" class="px-3.5 py-2 rounded-lg border border-slate-200 text-xs font-semibold text-navy hover:bg-slate-50 cursor-pointer">Copy</button>
+            <button type="button" id="print-receipt-btn" class="px-3.5 py-2 rounded-lg bg-navy text-white text-xs font-semibold hover:bg-navy-light cursor-pointer">Print</button>
+          </div>
+        `);
+        document.getElementById('copy-receipt-btn').addEventListener('click', () => copyToClipboard(copyText));
+        document.getElementById('print-receipt-btn').addEventListener('click', () => window.print());
+      }
+
+      // =====================================================================
+      // GLOBAL EVENT DELEGATION (Zero inline onclick bugs)
+      // =====================================================================
+      document.addEventListener('click', function (e) {
+        const actionEl = e.target.closest('[data-action]');
+        if (actionEl) {
+          const action = actionEl.getAttribute('data-action');
+          const lId = Number(actionEl.getAttribute('data-learner-id')) || null;
+          const enId = Number(actionEl.getAttribute('data-enrollment-id')) || null;
+          const payId = Number(actionEl.getAttribute('data-payment-id')) || null;
+
+          if (action === 'go-login') showView('login');
+          else if (action === 'go-public' || action === 'logout') showView('public');
+          else if (action === 'refresh-dash') { renderAppPage(); showToast('Dashboard refreshed.'); }
+          else if (action === 'modal-new-learner') openNewLearnerModal();
+          else if (action === 'modal-new-enrollment') openNewEnrollmentModal(lId);
+          else if (action === 'modal-payment') openPaymentModal(lId, enId);
+          else if (action === 'modal-lesson') openBookLessonModal(lId, enId);
+          else if (action === 'modal-exam') openScheduleExamModal(lId, enId);
+          else if (action === 'modal-receipt') {
+            const l = state.learners.find(x => x.id === lId);
+            const en = state.enrollments.find(x => x.id === enId);
+            if (l && en) {
+              const bal = Math.max(0, en.fee - en.paid);
+              const txt = `${state.school.name}\nLearner: ${l.name}\nCourse: ${en.course}\nPaid: ${formatKES(en.paid)} / ${formatKES(en.fee)}\nBalance: ${formatKES(bal)}`;
+              openReceiptModal('Enrollment Receipt', [
+                ['Learner', l.name],
+                ['Course', en.course],
+                ['Fee', formatKES(en.fee)],
+                ['Total Paid', formatKES(en.paid), 'font-bold text-emerald-700'],
+                ['Balance', formatKES(bal), bal > 0 ? 'font-bold text-rose-600' : 'font-bold text-navy'],
+              ], txt);
+            }
+          } else if (action === 'modal-pay-receipt') {
+            const p = state.payments.find(x => x.id === payId);
+            if (p) {
+              const txt = `${state.school.name} Payment\nTx: ${p.txCode}\nDate: ${p.date}\nLearner: ${p.learnerName}\nCourse: ${p.course}\nAmount: ${formatKES(p.amount)}`;
+              openReceiptModal('Payment Receipt', [
+                ['Transaction', p.txCode, 'font-mono font-bold text-navy'],
+                ['Date', p.date],
+                ['Learner', p.learnerName],
+                ['Course', p.course],
+                ['Amount Paid', formatKES(p.amount), 'font-bold text-emerald-700'],
+              ], txt);
+            }
+          }
+          return;
+        }
+
+        const navEl = e.target.closest('[data-nav]');
+        if (navEl) {
+          state.activePage = navEl.getAttribute('data-nav');
+          closeSidebar();
+          renderSidebarNav();
+          renderAppPage();
+          return;
+        }
+
+        const learnerRow = e.target.closest('[data-open-learner]');
+        if (learnerRow) {
+          state.selectedLearnerId = Number(learnerRow.getAttribute('data-open-learner'));
+          state.activePage = 'learner-profile';
+          renderSidebarNav();
+          renderAppPage();
+        }
+      });
+
+      // Live search & Settings form listeners
+      document.addEventListener('input', function (e) {
+        if (e.target.id === 'search-learners-input') {
+          state.searchLearners = e.target.value;
+          const pos = e.target.selectionStart;
+          renderAppPage();
+          const input = document.getElementById('search-learners-input');
+          if (input) { input.focus(); input.setSelectionRange(pos, pos); }
+        } else if (e.target.id === 'search-payments-input') {
+          state.searchPayments = e.target.value;
+          const pos = e.target.selectionStart;
+          renderAppPage();
+          const input = document.getElementById('search-payments-input');
+          if (input) { input.focus(); input.setSelectionRange(pos, pos); }
+        }
+      });
+
+      document.addEventListener('submit', function (e) {
+        if (e.target.id === 'settings-form') {
+          e.preventDefault();
+          state.school.name = document.getElementById('set-name').value.trim() || state.school.name;
+          state.school.phone = document.getElementById('set-phone').value.trim() || state.school.phone;
+          state.school.motto = document.getElementById('set-motto').value.trim() || state.school.motto;
+          state.courses.forEach((c, idx) => {
+            const fee = Number(document.getElementById('set-fee-' + idx).value);
+            const lessons = Number(document.getElementById('set-lessons-' + idx).value);
+            if (!Number.isNaN(fee) && fee >= 0) c.fee = fee;
+            if (!Number.isNaN(lessons) && lessons >= 0) c.lessons = lessons;
+          });
+          saveState();
+          syncBindings();
+          showToast('Settings saved!');
+          renderAppPage();
+        }
+      });
+
+      document.addEventListener('click', function (e) {
+        if (e.target.id === 'reset-demo-btn') {
+          localStorage.removeItem(STORAGE_KEY);
+          state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+          syncBindings();
+          showToast('Demo data restored.');
+          renderAppPage();
+        }
+      });
+
+      // Login Form & Sidebar Toggle Events
+      document.getElementById('login-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        showToast('Signed in as J Mutua');
+        state.activePage = 'dashboard';
+        showView('app');
+      });
+
+      document.getElementById('demo-signin-btn').addEventListener('click', function () {
+        showToast('Signed in as J Mutua (Demo)');
+        state.activePage = 'dashboard';
+        showView('app');
+      });
+
+      document.getElementById('forgot-password-btn').addEventListener('click', function () {
+        showToast('Password reset link sent to staff email.', 'info');
+      });
+
+      document.getElementById('sidebar-open-btn').addEventListener('click', openSidebar);
+      document.getElementById('sidebar-close-btn').addEventListener('click', closeSidebar);
+      document.getElementById('sidebar-backdrop').addEventListener('click', closeSidebar);
+
+      // Initialize app
+      mountLogos();
+      syncBindings();
+      showView('public');
+    })();
+  </script>
+</body>
+</html>
