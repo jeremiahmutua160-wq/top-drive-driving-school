@@ -343,12 +343,12 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'top_drive_driving_school_v2';
+      const STORAGE_KEY = 'top_drive_driving_school_v3';
 
       // Default application state
       const DEFAULT_STATE = {
         activePage: 'dashboard',
-        selectedLearnerId: 572,
+        selectedLearnerId: null,
         searchLearners: '',
         searchPayments: '',
         school: {
@@ -369,7 +369,7 @@
           { code: 'Refresher (1 Week)', name: 'Refresher Course — 1 Week', fee: 4000, lessons: 5, duration: '5 Days' },
           { code: 'Refresher (2 Weeks)', name: 'Refresher Course — 2 Weeks', fee: 8000, lessons: 10, duration: '10 Days' },
         ],
-        learners: [
+        learners: [], oldLearners: [
           { id: 572, name: 'Samuel Kimani', idNumber: '34268910', phone: '0716343222', branch: 'KIKUYU', status: 'Active', registeredBy: 'B Wambui' },
           { id: 573, name: 'Daniel Waikena John', idNumber: '37482545', phone: '0704447880', branch: 'RUAKA', status: 'Active', registeredBy: 'J Mutua' },
           { id: 574, name: 'Brandon Ndirangu Munayi', idNumber: '39779697', phone: '0708580134', branch: 'RUAKA', status: 'Active', registeredBy: 'J Mutua' },
@@ -377,26 +377,26 @@
           { id: 576, name: 'Reginah Onyango', idNumber: '31255338', phone: '0714500691', branch: 'WANGIGE', status: 'Active', registeredBy: 'A Otieno' },
           { id: 577, name: 'Anjeline Atieno', idNumber: '40596574', phone: '0707166802', branch: 'RUAKA', status: 'Active', registeredBy: 'J Mutua' },
         ],
-        enrollments: [
+        enrollments: [], oldEnrollments: [
           { id: 101, learnerId: 572, course: 'B1', enrolledDate: '10 Dec 2026', fee: 12000, paid: 12000, lessonsCompleted: 6, lessonsTotal: 18, examDate: '20 Jan 2027', examStatus: 'Scheduled', status: 'Active' },
           { id: 102, learnerId: 573, course: 'B2', enrolledDate: '12 Dec 2026', fee: 12000, paid: 8000, lessonsCompleted: 4, lessonsTotal: 18, examDate: '25 Jan 2027', examStatus: 'Pending', status: 'Active' },
           { id: 103, learnerId: 574, course: 'B Combined', enrolledDate: '08 Dec 2026', fee: 14500, paid: 14500, lessonsCompleted: 11, lessonsTotal: 22, examDate: '15 Jan 2027', examStatus: 'Scheduled', status: 'Active' },
           { id: 104, learnerId: 575, course: 'A2 Full Course', enrolledDate: '05 Dec 2026', fee: 8000, paid: 4000, lessonsCompleted: 2, lessonsTotal: 9, examDate: 'TBD', examStatus: 'Pending', status: 'Active' },
           { id: 105, learnerId: 576, course: 'Refresher (1 Week)', enrolledDate: '02 Dec 2026', fee: 4000, paid: 4000, lessonsCompleted: 5, lessonsTotal: 5, examDate: '28 Dec 2026', examStatus: 'Passed', status: 'Completed' },
         ],
-        payments: [
+        payments: [], oldPayments: [
           { id: 1, date: '02 Dec 2026', txCode: 'UEVPB5WQVV', learnerId: 576, learnerName: 'Reginah Onyango', course: 'Refresher (1 Week)', amount: 4000, method: 'M-PESA' },
           { id: 2, date: '05 Dec 2026', txCode: 'UF22T6B65Y', learnerId: 575, learnerName: 'Titus Mulinge Petro', course: 'A2 Full Course', amount: 4000, method: 'M-PESA' },
           { id: 3, date: '08 Dec 2026', txCode: 'UF2QX6LS13', learnerId: 574, learnerName: 'Brandon Ndirangu Munayi', course: 'B Combined', amount: 14500, method: 'M-PESA' },
           { id: 4, date: '10 Dec 2026', txCode: 'UF31F6MVT1', learnerId: 572, learnerName: 'Samuel Kimani', course: 'B1', amount: 12000, method: 'M-PESA' },
           { id: 5, date: '12 Dec 2026', txCode: 'UEQCL5NQSH', learnerId: 573, learnerName: 'Daniel Waikena John', course: 'B2', amount: 8000, method: 'M-PESA' },
         ],
-        lessons: [
+        lessons: [], oldLessons: [
           { id: 1, date: '31 Dec 2026', time: '09:00 AM', learnerName: 'Samuel Kimani', course: 'B1', instructor: 'Peter Mwangi', vehicle: 'KDQ 441Z', status: 'Scheduled' },
           { id: 2, date: '31 Dec 2026', time: '10:30 AM', learnerName: 'Daniel Waikena John', course: 'B2', instructor: 'Susan Njeri', vehicle: 'KCS 805M', status: 'Completed' },
           { id: 3, date: '31 Dec 2026', time: '02:00 PM', learnerName: 'Brandon Ndirangu Munayi', course: 'B Combined', instructor: 'James Kamau', vehicle: 'Mazda Demio', status: 'Completed' },
         ],
-        exams: [
+        exams:[], oldExams:  [
           { id: 1, learnerName: 'Samuel Kimani', course: 'B1', date: '20 Jan 2027', type: 'Theory & Practical', status: 'Scheduled' },
           { id: 2, learnerName: 'Daniel Waikena John', course: 'B2', date: '25 Jan 2027', type: 'Practical', status: 'Pending' },
           { id: 3, learnerName: 'Reginah Onyango', course: 'Refresher (1 Week)', date: '28 Dec 2026', type: 'NTSA Assessment', status: 'Passed' },
